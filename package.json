@@ -7,13 +7,13 @@
   "license": "UNLICENSED",
   "type": "module",
   "scripts": {
-    "build": "nest build",
+    "build": "node init && nest build",
     "deploy": "nest deploy",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
-    "start": "nest start",
-    "start:dev": "nest start --watch",
-    "start:debug": "nest start --debug --watch",
-    "start:prod": "node dist/main",
+    "start": "node init && nest start",
+    "start:dev": "node init && nest start --watch",
+    "start:debug": "node init && nest start --debug --watch",
+    "start:prod": "node init && node dist/main",
     "lint": "oxlint src/ test/",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -40,6 +40,7 @@
     "class-transformer": "^0.5.1",
     "class-validator": "^0.15.1",
     "dotenv": "^18.0.9",
+    "node-fetch": "^3.3.2",
     "passport": "^0.7.0",
     "passport-jwt": "^4.0.1",
     "pg": "^8.13.3",
@@ -70,5 +71,26 @@
     "typescript": "^6.0.2",
     "vite-tsconfig-paths": "^5.1.4",
     "vitest": "^4.1.2"
+  },
+  "pnpm": {
+    "overrides": {
+      "undici@>=6.0.0 <6.21.1": "^6.21.1",
+      "tmp@<=0.2.3": "^0.2.4",
+      "undici@<6.23.0": "^6.23.0",
+      "undici@>=6.0.0 <6.21.2": "^6.21.2",
+      "undici@>=6.0.0 <6.24.0": "^6.24.0",
+      "undici@<6.24.0": "^6.24.0",
+      "tmp@<0.2.6": "^0.2.6",
+      "undici@<6.27.0": "^6.27.0",
+      "undici@<6.28.0": "^6.28.0",
+      "undici@<6.28.1": "^6.28.1",
+      "undici@>=6.7.0 <6.28.1": "^6.28.1",
+      "undici@>=6.5.0 <6.29.1": "^6.29.1",
+      "undici@>=4.0.0 <6.29.1": "^6.29.1",
+      "undici@>=4.2.1 <6.29.1": "^6.29.1",
+      "undici@>=5.15.0 <6.29.1": "^6.29.1",
+      "minimatch@>=7.0.0 <11.0.1": "^11.0.1",
+      "effect@<=3.22.0": "^3.22.5"
+    }
   }
 }
